@@ -1,17 +1,17 @@
 // auth/requireAuth.ts
-import { createServerSupabaseClient } from '../lib/supabaseServer'
+import { createSupabaseServerClient } from '../lib/supabaseServer'
 import { redirect } from 'next/navigation'
 
 export async function requireAuth() {
-  const supabase = createServerSupabaseClient()
-  
-  const {
-    data: { session },
-  } = await supabase.auth.getSession()
+  const supabase = createSupabaseServerClient()
 
-  if (!session) {
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+
+  if (!user) {
     redirect('/login')
   }
 
-  return session
+  return user
 }
